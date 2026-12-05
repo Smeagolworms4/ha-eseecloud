@@ -132,6 +132,12 @@ Contributions and captures from other models are very welcome.
 
 ---
 
+## Contributing
+
+Contributions are very welcome — especially **captures and reports for other camera models**. See [`CONTRIBUTING.md`](CONTRIBUTING.md) for how to help, the dev guidelines (no dependencies, no secrets, local-use only), and how to test a change. There are issue templates for bug reports and new-model support, and a PR template.
+
+Please **scrub personal data** (EseeID, login hash, account e-mail, IP, MAC) from anything you share.
+
 ## Credits & license
 
 Built by reverse-engineering the kp2p protocol of hardware owned by the author, for local interoperability. Released under the **MIT License** (see [`LICENSE`](LICENSE)).

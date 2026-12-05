@@ -1,0 +1,29 @@
+name: "📷 New model / capture"
+description: Help support another EseeCloud / JUAN camera
+labels: [new-model]
+body:
+  - type: input
+    id: model
+    attributes:
+      label: Camera model & firmware
+    validations:
+      required: true
+  - type: textarea
+    id: features
+    attributes:
+      label: Which features did you try?
+      placeholder: "video / wake / light / PTZ / battery ..."
+  - type: textarea
+    id: capture
+    attributes:
+      label: Capture
+      description: >
+        A PCAPdroid capture of a live session / wake-up is the most useful thing.
+        ⚠️ Scrub personal data first (EseeID, hash, e-mail, IP, MAC).
+  - type: checkboxes
+    id: scrubbed
+    attributes:
+      label: Privacy
+      options:
+        - label: I removed all personal data before sharing.
+          required: true

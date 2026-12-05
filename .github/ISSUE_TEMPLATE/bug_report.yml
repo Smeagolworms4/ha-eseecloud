@@ -1,0 +1,37 @@
+name: "🐛 Bug report"
+description: Something doesn't work
+labels: [bug]
+body:
+  - type: input
+    id: model
+    attributes:
+      label: Camera model
+      placeholder: "e.g. B4-Q-AP (Anyka AK3918)"
+    validations:
+      required: true
+  - type: input
+    id: firmware
+    attributes:
+      label: Camera firmware
+      placeholder: "e.g. 4.2.28.2"
+  - type: input
+    id: ha_version
+    attributes:
+      label: Home Assistant version
+      placeholder: "e.g. 2026.11.3"
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What did you expect, and what happened instead? Include logs (scrub any EseeID/hash/IP).
+    validations:
+      required: true
+  - type: checkboxes
+    id: scrubbed
+    attributes:
+      label: Privacy
+      options:
+        - label: I removed personal data (EseeID, login hash, account e-mail, IP, MAC) from logs/captures.
+          required: true
