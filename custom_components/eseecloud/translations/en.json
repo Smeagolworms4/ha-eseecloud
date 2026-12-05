@@ -1,0 +1,20 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "EseeCloud / JUAN camera (local)",
+        "description": "Video is served by your local go2rtc bridge. The cloud account is optional and only used to report the battery camera's online state.",
+        "data": {
+          "eseeid": "Camera EseeID",
+          "login_hash": "Login hash (admin)",
+          "rtsp_url": "go2rtc RTSP URL",
+          "cloud_user": "EseeCloud account (optional, for online state)",
+          "cloud_password": "EseeCloud password (optional)"
+        }
+      }
+    },
+    "abort": {
+      "already_configured": "This camera is already configured."
+    }
+  }
+}

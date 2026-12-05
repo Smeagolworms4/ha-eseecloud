@@ -1,0 +1,13 @@
+{
+  "domain": "eseecloud",
+  "name": "EseeCloud / JUAN (local)",
+  "version": "0.1.0",
+  "documentation": "https://github.com/local/eseecloud",
+  "issue_tracker": "https://github.com/local/eseecloud/issues",
+  "config_flow": true,
+  "iot_class": "local_polling",
+  "integration_type": "device",
+  "codeowners": [],
+  "dependencies": [],
+  "requirements": []
+}

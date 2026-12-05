@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-label="EseeCloud local camera">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1f6feb"/>
+      <stop offset="1" stop-color="#0b3a8c"/>
+    </linearGradient>
+    <linearGradient id="lens" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#9ad1ff"/>
+      <stop offset="1" stop-color="#1b4fa0"/>
+    </linearGradient>
+  </defs>
+
+  <!-- fond -->
+  <rect x="8" y="8" width="240" height="240" rx="52" fill="url(#bg)"/>
+
+  <!-- corps caméra -->
+  <g transform="translate(0,-4)">
+    <rect x="58" y="92" width="118" height="78" rx="18" fill="#f4f8ff"/>
+    <!-- objectif -->
+    <circle cx="117" cy="131" r="30" fill="url(#lens)"/>
+    <circle cx="117" cy="131" r="18" fill="#0b2a5c"/>
+    <circle cx="110" cy="124" r="6" fill="#bfe0ff" opacity="0.9"/>
+    <!-- bloc capteur / LED -->
+    <rect x="150" y="104" width="18" height="18" rx="4" fill="#0b2a5c"/>
+    <circle cx="159" cy="150" r="5" fill="#35d07f"/>
+    <!-- pied -->
+    <rect x="104" y="170" width="26" height="22" rx="4" fill="#dce7fb"/>
+    <rect x="86" y="190" width="62" height="12" rx="6" fill="#dce7fb"/>
+  </g>
+
+  <!-- ondes WiFi (émission locale) -->
+  <g fill="none" stroke="#9ad1ff" stroke-width="7" stroke-linecap="round">
+    <path d="M182 118 a26 26 0 0 1 0 36"/>
+    <path d="M196 104 a46 46 0 0 1 0 64"/>
+  </g>
+
+  <!-- batterie + solaire (petit badge) -->
+  <g transform="translate(66,52)">
+    <rect x="0" y="0" width="44" height="22" rx="5" fill="#35d07f"/>
+    <rect x="44" y="6" width="6" height="10" rx="2" fill="#35d07f"/>
+    <rect x="5" y="5" width="22" height="12" rx="2" fill="#0b3a8c"/>
+  </g>
+</svg>

@@ -1,0 +1,13 @@
+# Example go2rtc config for the EseeCloud bridge.
+# Replace <ESEEID> and <HASH> with your camera's values.
+api:
+  listen: ":11985"
+rtsp:
+  listen: ":18654"
+webrtc:
+  listen: ":18655"
+log:
+  level: info
+streams:
+  camera:
+    - 'exec:sh -c "cd /config && python3 stream.py <ESEEID> --hash <HASH> --stream 1 | ffmpeg -hide_banner -loglevel warning -fflags nobuffer -framerate 15 -f hevc -i pipe:0 -c:v copy -rtsp_transport tcp -f rtsp {output}"'

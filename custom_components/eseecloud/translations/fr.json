@@ -1,0 +1,20 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Caméra EseeCloud / JUAN (local)",
+        "description": "Vidéo servie par le conteneur go2rtc local. Le cloud sert uniquement à connaître l'état « en ligne » de la caméra batterie.",
+        "data": {
+          "eseeid": "EseeID de la caméra",
+          "login_hash": "Hash de login (admin)",
+          "rtsp_url": "URL RTSP go2rtc",
+          "cloud_user": "Compte EseeCloud (optionnel, pour l'état en ligne)",
+          "cloud_password": "Mot de passe EseeCloud (optionnel)"
+        }
+      }
+    },
+    "abort": {
+      "already_configured": "Cette caméra est déjà configurée."
+    }
+  }
+}
