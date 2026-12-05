@@ -132,6 +132,41 @@ Contributions and captures from other models are very welcome.
 
 ---
 
+## Going fully local (roadmap)
+
+By default the camera is reached through the vendor's cloud **rendez-vous** (NGW) and a
+relay, and a sleeping battery camera is woken through `pm.dvr163.com`. Two experimental
+tools (in [`go2rtc_bridge/`](go2rtc_bridge/)) aim to remove the cloud entirely. Both need
+the camera **charged and online** to capture/validate, and they do **not** break any
+protection — the camera firmware simply doesn't verify TLS certificates.
+
+### 1. Direct LAN video — `lan_discover.py`
+
+An awake camera runs a "SOUP" discovery server on **UDP 9015**. If Home Assistant is on
+the **same subnet**, we can find the camera and connect directly, bypassing the cloud relay.
+
+```bash
+python3 lan_discover.py --eseeid <ESEEID> --broadcast 192.168.x.255 --time 10
+```
+
+It dumps every response so the exact format/ports can be locked in, then wired into
+`stream.py` (try-LAN-first, fall back to the cloud relay).
+
+### 2. Local wake-up — `fake_pm.py`
+
+The native client **accepts a self-signed certificate**, so we can stand up a local server
+impersonating `pm.dvr163.com` and wake the camera without the cloud.
+
+1. Point the **camera's DNS** for `pm.dvr163.com` at the box (router / Pi-hole / AdGuard / dnsmasq).
+2. Run the logging server (phase 1 = capture the device-side protocol in clear text):
+   ```bash
+   sudo python3 fake_pm.py --log /tmp/pm_capture.log
+   ```
+3. Once the registration / push protocol is known, phase 2 replies to keep the session and
+   sends the wake on demand — a fully local wake-up.
+
+> Keep a split-DNS if you still want the official app's wake to work in parallel.
+
 ## Contributing
 
 Contributions are very welcome — especially **captures and reports for other camera models**. See [`CONTRIBUTING.md`](CONTRIBUTING.md) for how to help, the dev guidelines (no dependencies, no secrets, local-use only), and how to test a change. There are issue templates for bug reports and new-model support, and a PR template.
