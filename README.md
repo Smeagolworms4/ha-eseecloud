@@ -138,6 +138,20 @@ Contributions are very welcome — especially **captures and reports for other c
 
 Please **scrub personal data** (EseeID, login hash, account e-mail, IP, MAC) from anything you share.
 
+## Support / Donate 💛
+
+If this project saved you from the vendor cloud, you can support the work:
+
+<p>
+  <a href="https://www.buymeacoffee.com/smeagolworms4"><img src="https://img.shields.io/badge/Buy%20Me%20a%20Coffee-FFDD00?logo=buymeacoffee&logoColor=black" alt="Buy Me a Coffee"></a>
+  <a href="https://www.paypal.com/donate/?business=SURRPGEXF4YVU&no_recurring=0"><img src="https://img.shields.io/badge/PayPal-donate-00457C?logo=paypal&logoColor=white" alt="PayPal"></a>
+  <a href="https://github.com/sponsors/Smeagolworms4"><img src="https://img.shields.io/badge/GitHub-Sponsor-ea4aaa?logo=githubsponsors&logoColor=white" alt="GitHub Sponsors"></a>
+</p>
+
+- ☕ Buy Me a Coffee: https://www.buymeacoffee.com/smeagolworms4
+- 💙 PayPal: https://www.paypal.com/donate/?business=SURRPGEXF4YVU&no_recurring=0
+- 💖 GitHub Sponsors: https://github.com/sponsors/Smeagolworms4
+
 ## Credits & license
 
 Built by reverse-engineering the kp2p protocol of hardware owned by the author, for local interoperability. Released under the **MIT License** (see [`LICENSE`](LICENSE)).
