@@ -20,7 +20,7 @@
 
 These cameras (EseeCloud / JUAN / "dvr163" ecosystem, e.g. models `B4-Q-AP`, Anyka `AK3918` SoC) normally only work through the vendor cloud and app. This project talks their **kp2p** protocol directly so you can use the camera **from your own Home Assistant**:
 
-* 📹 **Live video** (H.265/HEVC) served through a tiny **go2rtc** bridge — proven, low latency, no transcoding.
+* 📹 **Live video** (H.264 or H.265, auto-detected) served through a tiny **go2rtc** bridge — proven, low latency, no transcoding.
 * 🟢 **Online / offline** state (battery cameras sleep most of the time).
 * 🔋 **Battery / signal / last-seen** sensors.
 * 💡 **Spotlight / floodlight** on-off.
@@ -35,7 +35,7 @@ These cameras (EseeCloud / JUAN / "dvr163" ecosystem, e.g. models `B4-Q-AP`, Any
 ```
    ┌──────────────┐    kp2p (cloud rendez-vous + relay)   ┌───────────────┐
    │   Camera      │◀────────────────────────────────────▶│  go2rtc_bridge │  stream.py
-   │ (battery/solar)│        H.265 Annex-B                 │  (in go2rtc)   │──┐
+   │ (battery/solar)│        H.264/H.265 Annex-B           │  (in go2rtc)   │──┐
    └──────────────┘                                        └───────────────┘  │ RTSP
                                                                                ▼
                                          ┌──────────────────────────────────────────┐
@@ -69,7 +69,7 @@ You need a machine that is always on and on the same network as Home Assistant (
    streams:
      camera:
        - 'exec:sh -c "cd /config && python3 stream.py <ESEEID> --hash <HASH> --stream 1
-          | ffmpeg -framerate 15 -f hevc -i pipe:0 -c:v copy -rtsp_transport tcp -f rtsp {output}"'
+          | ffmpeg -analyzeduration 2M -probesize 2M -i pipe:0 -c:v copy -rtsp_transport tcp -f rtsp {output}"'
    ```
    > `--stream 1` = sub-stream (800×448), `--stream 0` = main/HD. Add `--wake` to try waking a sleeping camera on connect.
 
@@ -123,7 +123,7 @@ This creates one device with: `camera`, `binary_sensor` (online), `sensor` (batt
 
 | Feature | State |
 |---------|-------|
-| Live video (H.265) | ✅ proven end-to-end |
+| Live video (H.264/H.265) | ✅ proven end-to-end |
 | Online sensor (cloud) | ✅ working |
 | Wake-up | 🧪 reverse-engineered from firmware, needs field validation |
 | Spotlight / PTZ / battery via kp2p | 🧪 implemented, pending live validation |

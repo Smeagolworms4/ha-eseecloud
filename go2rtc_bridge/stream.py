@@ -1,5 +1,7 @@
 """go2rtc exec source: connect an EseeCloud / JUAN battery camera and write the
-**H.265 Annex-B** elementary stream to stdout (logs go to stderr).
+**H.264/H.265 Annex-B** elementary stream to stdout (logs go to stderr).
+The camera's codec (H.264 or H.265) is detected and logged; ffmpeg downstream
+auto-detects it too, so no `-f` hint is needed in the go2rtc exec pipeline.
 
 Usage (standalone, inside the go2rtc container):
     python3 stream.py <ESEEID> --hash <LOGIN_HASH> --stream 1
@@ -36,6 +38,25 @@ HASH = ""  # réglé depuis --hash / $ESEE_HASH
 
 def log(*a):
     print("[stream]", *a, file=sys.stderr, flush=True)
+
+
+def detect_codec(annexb: bytes):
+    """Devine le codec d'une trame Annex-B (start code 00 00 00 01).
+
+    H.265/HEVC : en-tête NAL sur 2 octets, type = (b0>>1)&0x3F ; VPS/SPS/PPS = 32..34.
+    H.264/AVC  : en-tête NAL sur 1 octet,  type =  b0    &0x1F ; SPS/PPS    = 7..8.
+    Renvoie "h265", "h264" ou None si indéterminé. Purement informatif : le flux
+    reste copié tel quel (`-c:v copy`) et ffmpeg détecte le codec de son côté.
+    """
+    i = annexb.find(b"\x00\x00\x00\x01")
+    if i < 0 or i + 4 >= len(annexb):
+        return None
+    b0 = annexb[i + 4]
+    if (b0 >> 1) & 0x3F in (32, 33, 34):
+        return "h265"
+    if b0 & 0x1F in (7, 8):
+        return "h264"
+    return None
 
 
 def ws_connect(ip, port, conv, timeout=8):
@@ -158,6 +179,7 @@ def stream_once(eseeid, channel, stream_id, out):
 
     kp2p = bytearray()
     frames = 0
+    codec_logged = False
     last = time.time()
     ms.settimeout(5)
     while True:
@@ -183,6 +205,11 @@ def stream_once(eseeid, channel, stream_id, out):
             if kind == "N":
                 r = proto.marf_extract(body)
                 if r and r[1][:4] == b"\x00\x00\x00\x01":
+                    if not codec_logged:
+                        codec = detect_codec(r[1])
+                        if codec:
+                            log(f"codec={codec}")
+                            codec_logged = True
                     out.write(r[1]); out.flush()
                     frames += 1
                     if frames % 100 == 0:
